@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Ahmed Personal House Kharcha Details</title>
+<meta name="claude:search" content="گھر کے ماہانہ خرچے اور راشن کا حساب رکھنے والا صفحہ۔ سامان، رقم، کیش یا ادھار لکھیں اور مہینے کی رپورٹ دیکھیں۔ Urdu household monthly expense and udhaar tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--text:#1a241e;--line:#dbe3de;--main:#12704a;--warn:#c0431f;--soft:#e4f2ea}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#1a211d;--text:#e8efea;--line:#2f3b34;--main:#3fb57c;--warn:#ff8a63;--soft:#1f3329}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",Tahoma,sans-serif;line-height:1.9}
+main{max-width:640px;margin:auto;padding:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(135deg,#0f5c38,#1f9a63);color:#fff;border-radius:16px;padding:10px 14px}
+h1{margin:0;font-size:1.2rem}h2{margin:0 0 6px;font-size:1rem;color:var(--main)}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 10px;width:100%;min-width:0}
+header{flex-wrap:wrap}h1{flex:1 1 100%;text-align:center}
+textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 10px;width:100%}
+.note{background:var(--soft);border-radius:8px;padding:2px 8px;margin:4px 0;white-space:pre-wrap}
+header input{margin:auto;width:170px;color:#1a241e;background:#fff}
+button{cursor:pointer;width:auto}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:8px 0}
+nav button[aria-selected=true],.primary{background:var(--main);color:#fff;border-color:var(--main)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+#tiles button{padding:6px 2px;font-size:.85rem;line-height:1.7}
+#tiles span{display:block;font-size:1.5rem}#tiles b{display:block;color:var(--main);font-size:.8rem}
+#tiles button[aria-pressed=true]{background:var(--soft);border:2px solid var(--main)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.primary{width:100%;margin-top:8px}
+.stat{border-radius:12px;padding:8px;background:var(--soft);font-size:.85rem}.stat b{display:block;font-size:1.25rem}
+.stat.big{grid-column:1/-1;text-align:center}.stat.big b{font-size:1.8rem}
+.warn{color:var(--warn)}
+.bar{margin:6px 0;font-size:.85rem}.bar p{margin:0;display:flex;justify-content:space-between}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--main)}
+.entry{border-top:1px solid var(--line);padding:6px 0;font-size:.85rem}
+.entry>div:last-child{display:flex;gap:6px;flex-wrap:wrap}.entry button{font-size:.8rem;padding:2px 10px}
+.entry input{width:130px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media print{:root{--bg:#fff;--card:#fff;--text:#000;--line:#999;--main:#000;--warn:#000;--soft:#fff}header{background:none;color:#000}nav,.no-print,.entry button{display:none!important}#dash,#record{display:block!important}}
+/* نیا ڈیزائن */
+body{font-size:16px}
+header{padding:14px 16px;border-radius:20px;box-shadow:0 8px 22px #0f5c3840}
+section{border-radius:18px;padding:14px;box-shadow:0 3px 12px #0000000d}
+input,select,textarea{padding:7px 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #1f9a6366;outline-offset:1px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+nav button{border-radius:14px;font-size:.9rem}
+#tiles button{border-radius:14px}#tiles button:hover{border-color:var(--main)}
+.stat{border:1px solid var(--line)}
+.stat.big{background:linear-gradient(135deg,#0f5c38,#1f9a63);color:#fff;border:0}
+.stat.big b,.stat.big b.warn{color:#fff}
+.userbar{display:flex;flex:1 1 100%;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem}
+.userbar button{background:#ffffff26;border-color:#ffffff66;color:#fff}
+#login,#setup{max-width:420px;margin:8vh auto;text-align:center}
+#login input{margin-top:10px;direction:ltr;text-align:left}
+.link{background:none;border:0;color:var(--main);text-decoration:underline;width:auto;margin-top:8px}
+@media print{.userbar,#login,#setup{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="setup" hidden><h2>⚙️ پہلے ایک بار سیٹ اپ کریں</h2>
+  <p>لاگ اِن چلانے کے لیے اس فائل کے نیچے <bdi>FIREBASE_CONFIG</bdi> میں اپنی Firebase کی معلومات لکھیں، پھر صفحہ دوبارہ کھولیں۔</p></section>
+
+<section id="login" hidden><h2>🔐 لاگ اِن / سائن اپ</h2>
+  <p>نیا اکاؤنٹ صرف اسی ای میل سے بنے گا جسے مالک نے شامل کیا ہے۔</p>
+  <form id="loginForm">
+    <input type="email" id="email" aria-label="ای میل" placeholder="Email" autocomplete="username" required>
+    <input type="password" id="password" aria-label="پاس ورڈ" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary">داخل ہوں</button>
+  </form>
+  <button type="button" id="forgot" class="link">پاس ورڈ بھول گئے؟</button>
+  <button type="button" id="signup" style="width:100%;margin-top:8px">نیا اکاؤنٹ بنائیں (سائن اپ)</button>
+  <div id="loginMsg" class="warn" role="status"></div>
+</section>
+
+<div id="app" hidden>
+<header><h1>🏠 <bdi>Bilal Ahmed Personal House Kharcha Details</bdi></h1><input type="month" id="month" aria-label="مہینہ">
+<div class="userbar"><bdi id="who"></bdi><button type="button" id="logout">لاگ آؤٹ</button></div></header>
+<nav class="no-print">
+  <button type="button" data-tab="buy" aria-selected="true">🛒 خریداری</button>
+  <button type="button" data-tab="dash" aria-selected="false">📊 ڈیش بورڈ</button>
+  <button type="button" data-tab="record" aria-selected="false">📋 ریکارڈ</button>
+  <button type="button" data-tab="people" id="peopleTab" aria-selected="false" hidden>👥 لوگ</button>
+</nav>
+<div id="msg" class="warn" role="status"></div>
+<button type="button" id="import" class="no-print" hidden>⬆️ اس فون / کمپیوٹر کا پرانا حساب اپنے اکاؤنٹ میں لائیں</button>
+
+<div id="buy" class="tab no-print">
+  <section><h2>چیز منتخب کریں</h2><div id="tiles"></div></section>
+  <section id="panel" hidden>
+    <h2 id="title"></h2>
+    <form id="form">
+      <div class="grid">
+        <input id="name" aria-label="سامان کا نام" placeholder="سامان کا نام" required>
+        <input type="date" id="date" aria-label="تاریخ" required>
+        <input id="qty" aria-label="مقدار" placeholder="مقدار">
+        <input type="number" id="amount" aria-label="رقم" placeholder="رقم (روپے)" min="1" step="any" inputmode="decimal" required>
+        <select id="pay" aria-label="ادائیگی"><option value="cash">کیش</option><option value="udhaar">ادھار</option></select>
+        <select id="why" aria-label="کب لایا"><option>ماہانہ سودا</option><option>سامان ختم ہونے پر</option></select>
+      </div>
+      <input id="shop" aria-label="دکان" placeholder="دکان کا نام (اختیاری)" style="margin-top:6px">
+      <textarea id="comment" rows="2" aria-label="تفصیل" placeholder="💬 تفصیل / کمنٹ (اختیاری)" style="margin-top:6px"></textarea>
+      <button class="primary">محفوظ کریں</button>
+    </form>
+    <div id="history"></div>
+  </section>
+</div>
+
+<div id="dash" class="tab" hidden>
+  <section><div class="grid" id="stats"></div>
+    <input type="number" id="budget" min="0" aria-label="بجٹ" placeholder="اس مہینے کا بجٹ لکھیں" class="no-print" style="margin-top:8px"></section>
+  <section><h2>کس چیز پر کتنا خرچ ہوا</h2><div id="bars"></div></section>
+</div>
+
+<div id="people" class="tab no-print" hidden>
+  <section><h2>نیا بندہ شامل کریں</h2>
+    <form id="addForm">
+      <input type="email" id="newEmail" aria-label="ای میل" placeholder="Email" dir="ltr" autocomplete="off" required>
+      <button class="primary">شامل کریں</button>
+    </form>
+    <div id="addMsg" class="warn" role="status"></div></section>
+  <section><h2>جن کو اجازت ہے</h2><div id="members"></div></section>
+  <section><h2>🔔 ناکام کوششیں</h2><div id="attempts"></div></section>
+</div>
+
+<div id="record" class="tab" hidden>
+  <section><h2>اس مہینے کی تمام خریداری</h2><div id="list"></div>
+    <div class="row no-print">
+      <button type="button" id="copy">رپورٹ کاپی کریں</button>
+      <button type="button" id="print" class="file-only">پرنٹ / PDF</button>
+      <button type="button" id="backup" class="file-only">بیک اپ ڈاؤن لوڈ</button>
+      <label class="file-only">بیک اپ واپس لائیں<input type="file" id="restore" accept=".json"></label>
+    </div>
+  </section>
+</div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script>
+// ===== یہاں اپنی Firebase کی معلومات لکھیں =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAhuHYV2EyoEWSP8Fu9ETB5a5s5SJwhp1I",
+  authDomain: "bilal-home-kharcha.firebaseapp.com",
+  projectId: "bilal-home-kharcha",
+  appId: "1:409477628185:web:5d625506facee799d70588"
+};
+const OWNER_EMAIL = "muhammadshafqathazarvii722@gmail.com";   // مالک کی ای میل
+// ==============================================
+const $ = id => document.getElementById(id);
+const KEY = 'gharKharcha';
+const now = new Date();
+const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+let data = {items: [], budgets: {}};
+let auth, db, userRef, stops = [], members = {};
+let creatingOwner = false;
+const ITEMS = [
+  ['گندم آٹا','🌾'],['چینی','🍚'],['چائے پتی','🍵'],['ڈالڈا گھی','🧈'],['کوکنگ آئل','🛢️'],['سرف','🧺'],
+  ['صابن','🧼'],['نمک','🧂'],['مصالحہ جات','🌶️'],['سبزیاں','🥦'],['چکن','🍗'],['دالیں','🫘'],
+  ['پھل','🍎'],['مکئی آٹا','🌽'],['دودھ پیکٹ','🥛'],['جانوروں کا چارہ','🐄'],['دیگر خرچہ','➕']
+];
+const OTHER = 'دیگر خرچہ';
+const known = name => ITEMS.some(x => x[0] === name && name !== OTHER);
+let selected = '';
+
+const failed = () => { $('msg').textContent = 'ڈیٹا محفوظ نہیں ہو سکا۔ انٹرنیٹ اور اجازت چیک کریں۔'; };
+// ہر خریداری صرف اسی اکاؤنٹ کے خانے میں محفوظ ہوتی ہے
+function saveItem(i) {
+  $('msg').textContent = '';
+  if (!i.id) i.id = userRef.collection('items').doc().id;
+  userRef.collection('items').doc(i.id).set(i).catch(failed);
+}
+const removeItem = i => userRef.collection('items').doc(i.id).delete().catch(failed);
+const saveBudget = (month, value) => userRef.collection('meta').doc('budgets').set({[month]: value}, {merge: true}).catch(failed);
+function oldData() {
+  try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+}
+function upload(d) {
+  d.items.forEach((i, n) => saveItem({...i, id: i.id || ['old', n, i.date, i.amount].join('-')}));
+  Object.entries(d.budgets).forEach(([m, v]) => saveBudget(m, v));
+}
+const rs = n => 'Rs ' + n.toLocaleString('en-PK');
+const net = i => i.amount - (i.refund || 0);
+const sum = list => list.reduce((t, i) => t + net(i), 0);
+const payName = i => i.pay === 'cash' ? 'کیش' : i.paid ? 'ادھار (ادا ہو گیا)' : 'ادھار (باقی)';
+const monthItems = () => data.items.filter(i => i.date.startsWith($('month').value)).sort((a, b) => b.date.localeCompare(a.date));
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function button(text, action) {
+  const b = el('button', text);
+  b.type = 'button';
+  b.onclick = action;
+  return b;
+}
+function entry(i) {
+  const box = el('div', undefined, 'entry');
+  const info = el('div');
+  info.append(el('b', i.name + ' '), el('bdi', i.date), ' — ' + [i.qty, rs(i.amount), payName(i), i.why, i.shop].filter(Boolean).join('، '));
+  if (i.refund) info.append(el('span', ' | ریفنڈ: ' + rs(i.refund), 'warn'));
+  const acts = el('div');
+  if (i.pay === 'udhaar' && net(i) > 0) acts.append(button(i.paid ? 'واپس باقی' : 'ادا کر دیا', () => { i.paid = !i.paid; saveItem(i); render(); }));
+  acts.append(button('↩️ ریفنڈ', () => {
+    const input = el('input');
+    Object.assign(input, {type: 'number', min: 0, max: i.amount, value: i.refund || i.amount});
+    input.setAttribute('aria-label', 'ریفنڈ کی رقم');
+    acts.replaceChildren(input, button('ریفنڈ محفوظ کریں', () => {
+      const v = Number(input.value);
+      if (v < 0 || v > i.amount) { $('msg').textContent = 'ریفنڈ 0 سے ' + rs(i.amount) + ' تک ہو سکتا ہے۔'; return; }
+      i.refund = v; saveItem(i); render();
+    }), button('منسوخ', render));
+  }));
+  acts.append(button('💬 کمنٹ', () => {
+    const input = el('textarea');
+    input.rows = 2;
+    input.value = i.comment || '';
+    input.setAttribute('aria-label', 'کمنٹ');
+    acts.replaceChildren(input, button('کمنٹ محفوظ کریں', () => { i.comment = input.value.trim(); saveItem(i); render(); }), button('منسوخ', render));
+  }));
+  const del = button('حذف', () => {
+    if (del.dataset.sure) { data.items = data.items.filter(x => x !== i); removeItem(i); render(); }
+    else { del.dataset.sure = 1; del.textContent = 'پکا حذف؟'; }
+  });
+  acts.append(del);
+  box.append(info);
+  if (i.comment) box.append(el('p', '💬 ' + i.comment, 'note'));
+  box.append(acts);
+  return box;
+}
+function totals() {
+  const m = monthItems();
+  const budget = data.budgets[$('month').value] || 0;
+  const udhaar = m.filter(i => i.pay === 'udhaar');
+  const out = [
+    ['کل خرچہ', sum(m)],
+    ['کیش', sum(m.filter(i => i.pay === 'cash'))],
+    ['کل ادھار', sum(udhaar)],
+    ['باقی ادھار', sum(udhaar.filter(i => !i.paid)), true],
+    ['ریفنڈ', m.reduce((t, i) => t + (i.refund || 0), 0)],
+    ['ختم ہونے پر لایا', sum(m.filter(i => i.why === 'سامان ختم ہونے پر'))]
+  ];
+  if (budget) out.push(['بجٹ میں سے باقی', budget - sum(m), budget < sum(m)]);
+  return out;
+}
+function render() {
+  const m = monthItems();
+  $('tiles').replaceChildren(...ITEMS.map(([name, icon]) => {
+    const mine = m.filter(i => name === OTHER ? !known(i.name) : i.name === name);
+    const b = button('', () => select(name));
+    b.append(el('span', icon), name, el('b', rs(sum(mine))));
+    b.setAttribute('aria-pressed', selected === name);
+    return b;
+  }));
+  $('panel').hidden = !selected;
+  if (selected) {
+    const mine = m.filter(i => selected === OTHER ? !known(i.name) : i.name === selected);
+    $('history').replaceChildren(...mine.map(entry));
+  }
+  $('budget').value = data.budgets[$('month').value] || '';
+  $('stats').replaceChildren(...totals().map(([name, value, warn], n) => {
+    const d = el('div', name, n ? 'stat' : 'stat big');
+    d.append(el('b', rs(value), warn ? 'warn' : ''));
+    return d;
+  }));
+  const groups = {};
+  m.forEach(i => groups[i.name] = (groups[i.name] || 0) + net(i));
+  const sorted = Object.entries(groups).sort((a, b) => b[1] - a[1]);
+  $('bars').replaceChildren(...sorted.map(([name, v]) => {
+    const d = el('div', undefined, 'bar');
+    const p = el('p');
+    p.append(el('span', name), el('bdi', rs(v)));
+    const bar = el('i');
+    bar.style.width = (sorted[0][1] ? v / sorted[0][1] * 100 : 0) + '%';
+    d.append(p, bar);
+    return d;
+  }));
+  $('list').replaceChildren(...m.map(entry));
+  if (!m.length) { $('list').textContent = $('bars').textContent = 'اس مہینے ابھی کچھ نہیں لکھا۔'; }
+}
+function select(name) {
+  selected = name;
+  const other = name === OTHER;
+  $('title').textContent = name;
+  $('name').value = other ? '' : name;
+  $('name').hidden = !other;
+  $('qty').value = $('amount').value = $('comment').value = '';
+  render();
+  $('panel').scrollIntoView({behavior: 'smooth'});
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const item = {paid: false, amount: Number($('amount').value), cat: selected};
+  ['date', 'name', 'qty', 'pay', 'why', 'shop', 'comment'].forEach(k => item[k] = $(k).value.trim());
+  data.items.push(item);
+  saveItem(item);
+  $('month').value = item.date.slice(0, 7);
+  $('qty').value = $('amount').value = $('comment').value = '';
+  if (selected === OTHER) $('name').value = '';
+  render();
+};
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.hidden = t.id !== b.dataset.tab);
+});
+$('month').onchange = render;
+$('budget').onchange = () => { const v = Number($('budget').value); data.budgets[$('month').value] = v; saveBudget($('month').value, v); render(); };
+$('print').onclick = () => window.print();
+
+$('copy').onclick = async () => {
+  const lines = ['Bilal Ahmed Personal House Kharcha Details: ' + $('month').value,
+    ...totals().map(([n, v]) => n + ': ' + rs(v)), '',
+    ...monthItems().map(i => [i.date, i.name, i.qty, rs(i.amount), payName(i), i.refund ? 'ریفنڈ ' + rs(i.refund) : '', i.comment].filter(Boolean).join(' | '))];
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('msg').textContent = 'رپورٹ کاپی ہو گئی۔'; }
+  catch (e) { $('msg').textContent = 'کاپی نہیں ہو سکی۔'; }
+};
+$('backup').onclick = () => {
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+  a.download = 'kharcha-backup.json';
+  a.click();
+};
+$('restore').onchange = async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(d.items) || !d.budgets) throw 0;
+    upload(d);
+    $('msg').textContent = 'بیک اپ واپس آ گیا۔';
+  } catch (err) { $('msg').textContent = 'یہ بیک اپ فائل درست نہیں۔'; }
+};
+
+// آن لائن پیش منظر میں پرنٹ اور ڈاؤن لوڈ بند ہوتے ہیں
+if (window.self !== window.top) document.querySelectorAll('.file-only').forEach(e => e.hidden = true);
+$('date').value = today;
+$('month').value = today.slice(0, 7);
+
+// ===== لاگ اِن =====
+const show = id => ['setup', 'login', 'app'].forEach(x => $(x).hidden = x !== id);
+const loginSay = text => { $('loginMsg').textContent = text; };
+
+const owner = () => OWNER_EMAIL.trim().toLowerCase();
+const openTab = name => document.querySelector('nav [data-tab=' + name + ']').click();
+// ناکام کوشش مالک کے لیے لکھی جاتی ہے (پاس ورڈ کبھی نہیں لکھا جاتا)
+const noteAttempt = email => db.collection('attempts').add({email: email.slice(0, 99), at: firebase.firestore.FieldValue.serverTimestamp()}).catch(() => {});
+
+async function openAccount(user) {
+  stops.forEach(stop => stop());
+  stops = [];
+  data = {items: [], budgets: {}};
+  members = {};
+  selected = '';
+  userRef = null;
+  $('msg').textContent = $('addMsg').textContent = '';
+  $('members').replaceChildren();
+  $('attempts').replaceChildren();
+  $('peopleTab').hidden = true;
+  $('peopleTab').textContent = '👥 لوگ';
+  openTab('buy');
+  if (!user) { render(); show('login'); return; }
+  const isOwner = user.email === owner();
+  if (!isOwner) {
+    let allowed = false;
+    try { allowed = (await db.collection('allowed').doc(user.email).get()).data()?.active === true; }
+    catch (e) {}
+    if (auth.currentUser?.uid !== user.uid) return;
+    if (!allowed) {
+      await noteAttempt(user.email);
+      loginSay('ایرر: آپ کو اجازت نہیں ہے۔ مالک سے بات کریں۔');
+      // اجازت کے بغیر بنا ہوا اکاؤنٹ فوراً مٹا دیا جاتا ہے
+      if (user.emailVerified) auth.signOut();
+      else user.delete().catch(() => auth.signOut());
+      return;
+    }
+  }
+  // ای میل کی تصدیق، تاکہ کوئی دوسرے کی ای میل سے اندر نہ آ سکے
+  if (!user.emailVerified) {
+    try { await user.sendEmailVerification(); loginSay('آپ کی ای میل پر لنک بھیجا ہے (Spam بھی دیکھیں)۔ لنک دبا کر "داخل ہوں" دبائیں۔'); }
+    catch (e) { loginSay('پہلے ای میل کی تصدیق کریں۔ کچھ دیر بعد دوبارہ کوشش کریں۔'); }
+    auth.signOut();
+    return;
+  }
+  userRef = db.collection('users').doc(user.uid);
+  $('who').textContent = user.email + (isOwner ? ' (مالک)' : '');
+  $('password').value = '';
+  loginSay('');
+  const denied = () => { $('msg').textContent = 'حساب نہیں کھل سکا۔ Rules اور مالک کی ای میل چیک کریں۔'; };
+  stops.push(userRef.collection('items').onSnapshot(s => { data.items = s.docs.map(d => d.data()); render(); }, denied));
+  stops.push(userRef.collection('meta').doc('budgets').onSnapshot(d => { data.budgets = d.data() || {}; render(); }, denied));
+  if (isOwner) watchPeople(denied);
+  $('import').hidden = !oldData()?.items?.length;
+  render();
+  show('app');
+}
+
+// ===== مالک کا پینل =====
+function watchPeople(denied) {
+  $('peopleTab').hidden = false;
+  stops.push(db.collection('allowed').onSnapshot(s => {
+    members = {};
+    s.docs.forEach(d => members[d.id] = d.data().active);
+    $('members').replaceChildren(...Object.keys(members).map(email => {
+      const row = el('div', undefined, 'entry');
+      const on = members[email];
+      row.append(el('bdi', email + ' '), el('span', on ? '✅ ' : '⛔ ', ''), button(on ? 'اجازت بند کریں' : 'دوبارہ اجازت دیں',
+        () => db.collection('allowed').doc(email).set({active: !on}).catch(failed)));
+      return row;
+    }));
+    if (!s.docs.length) $('members').textContent = 'ابھی کوئی شامل نہیں۔';
+  }, denied));
+  stops.push(db.collection('attempts').orderBy('at', 'desc').limit(30).onSnapshot(s => {
+    $('peopleTab').textContent = '👥 لوگ' + (s.docs.length ? ' 🔔' + s.docs.length : '');
+    $('attempts').replaceChildren(...s.docs.map(d => {
+      const a = d.data();
+      const row = el('div', undefined, 'entry');
+      row.append(el('bdi', a.email), ' — ', el('bdi', a.at ? a.at.toDate().toLocaleString('en-PK') : ''), ' ',
+        button('ہٹائیں', () => d.ref.delete().catch(failed)));
+      return row;
+    }));
+    if (!s.docs.length) $('attempts').textContent = 'کوئی نہیں۔';
+  }, denied));
+}
+
+$('addForm').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('newEmail').value.trim().toLowerCase();
+  if (email === owner()) { $('addMsg').textContent = 'یہ تو مالک کی ای میل ہے۔'; return; }
+  try {
+    await db.collection('allowed').doc(email).set({active: true});
+    $('newEmail').value = '';
+    $('addMsg').textContent = 'شامل ہو گیا۔ اب وہ اسی ای میل سے سائن اپ کرے۔';
+  } catch (err) { $('addMsg').textContent = 'شامل نہیں ہو سکا۔'; }
+};
+
+$('signup').onclick = async () => {
+  if (!$('loginForm').reportValidity()) return;
+  const password = $('password').value;
+  if (password.length < 6) { loginSay('پاس ورڈ کم از کم 6 حروف کا رکھیں۔'); return; }
+  loginSay('انتظار کریں…');
+  try { await auth.createUserWithEmailAndPassword($('email').value.trim().toLowerCase(), password); }
+  catch (err) {
+    loginSay(err.code === 'auth/email-already-in-use' ? 'اس ای میل کا اکاؤنٹ پہلے سے ہے۔ "داخل ہوں" یا "پاس ورڈ بھول گئے؟" دبائیں۔'
+      : err.code === 'auth/network-request-failed' ? 'انٹرنیٹ چیک کریں۔' : 'اکاؤنٹ نہیں بن سکا۔');
+  }
+};
+
+$('import').onclick = () => {
+  if (!confirm('پرانا حساب ' + $('who').textContent + ' کے اکاؤنٹ میں جائے گا۔ ٹھیک ہے؟')) return;
+  const old = oldData();
+  upload(old);
+  localStorage.setItem(KEY + '_old', JSON.stringify(old));
+  localStorage.removeItem(KEY);
+  $('import').hidden = true;
+};
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  loginSay('انتظار کریں…');
+  try { await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value); }
+  catch (err) {
+    if (/invalid-credential|wrong-password|user-not-found/.test(err.code)) noteAttempt($('email').value.trim().toLowerCase());
+    loginSay(err.code === 'auth/network-request-failed' ? 'انٹرنیٹ چیک کریں۔'
+      : err.code === 'auth/too-many-requests' ? 'بہت بار کوشش ہوئی۔ کچھ دیر بعد دوبارہ کریں۔'
+      : 'ای میل یا پاس ورڈ غلط ہے۔');
+  }
+};
+$('forgot').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) { loginSay('پہلے اوپر اپنی ای میل لکھیں۔'); return; }
+  try { await auth.sendPasswordResetEmail(email); loginSay('اگر یہ اکاؤنٹ موجود ہے تو ای میل بھیج دی گئی ہے۔'); }
+  catch (e) { loginSay('ای میل نہیں بھیجی جا سکی۔'); }
+};
+$('logout').onclick = () => auth.signOut();
+
+if (FIREBASE_CONFIG.apiKey === 'YOUR_API_KEY') show('setup');
+else if (!window.firebase) { show('login'); loginSay('انٹرنیٹ چیک کریں اور صفحہ دوبارہ کھولیں۔'); }
+else {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  db.enablePersistence().catch(() => {});
+  auth.onAuthStateChanged(openAccount);
+}
+</script>
+</body>
+</html>
